@@ -1,0 +1,127 @@
+/* =====================  Shared: full-screen features  ===================== */
+.overlay.feature { background: radial-gradient(ellipse at center, rgba(20, 12, 6, .55), rgba(5, 3, 2, .92)); z-index: 12;
+  grid-template-columns: minmax(0, 1fr); justify-items: center; overflow: hidden; }
+.overlay.feature > * { max-width: 100%; min-width: 0; }
+
+/* =====================  The Journal  ===================== */
+.journal { position: relative; display: grid; grid-template-columns: 0.8fr 1.2fr; width: min(1080px, 100%); height: min(86vh, 760px);
+  padding: 16px; border-radius: 10px; background: linear-gradient(135deg, #4a2614, #2a140a 60%, #3a1d0e);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .8), inset 0 0 0 2px #6e4a24, inset 0 0 40px rgba(0, 0, 0, .6); }
+.journal::after { content: ""; position: absolute; left: calc(16px + (100% - 32px) * .4 - 14px); top: 16px; bottom: 16px; width: 28px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(60, 35, 10, .35) 45%, rgba(0, 0, 0, .25) 50%, rgba(60, 35, 10, .35) 55%, rgba(0, 0, 0, 0)); pointer-events: none; }
+.jpage { position: relative; overflow: hidden; color: #2b1d12;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, .35), transparent 55%),
+    radial-gradient(ellipse at 80% 85%, rgba(150, 100, 40, .18), transparent 60%),
+    linear-gradient(#f3e7cb, #e6d4ad); }
+.jleft { border-radius: 6px 0 0 6px; padding: 26px 28px; box-shadow: inset -18px 0 30px rgba(110, 70, 20, .25); display: flex; flex-direction: column; text-align: center; }
+.jright { border-radius: 0 6px 6px 0; padding: 22px 30px 16px 40px; box-shadow: inset 18px 0 30px rgba(110, 70, 20, .25); display: flex; flex-direction: column; }
+.jfleuron { font-size: 30px; color: #6b1e1a; }
+.jtitle { font-family: "Pinyon Script", cursive; font-size: 58px; margin: 0; line-height: 1; color: #3a2414; }
+.jsub { font-style: italic; color: #6a5238; margin: 4px 0 14px; }
+.jentries { list-style: none; margin: 16px 0 0; padding: 0; overflow: auto; text-align: left; flex: 1; }
+.jentries li { padding: 8px 6px; border-bottom: 1px dotted #b39a6e; cursor: pointer; }
+.jentries li:hover, .jentries li.on { background: rgba(120, 80, 30, .1); }
+.jentries .d { display: block; font-family: "Petit Formal Script", cursive; font-size: 15px; color: #1d2b4f; }
+.jentries .t { display: block; font-size: 15px; color: #5a4330; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jentries .b { display: block; font-size: 13px; font-style: italic; color: #8a6a3a; }
+.jentries .empty { font-style: italic; color: #8a7050; cursor: default; }
+.jhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 1px solid rgba(110, 70, 20, .25); padding-bottom: 8px; }
+.jdate { font-family: "Pinyon Script", cursive; font-size: 30px; color: #1d2b4f; }
+.jabout { font-size: 14px; color: #6a5238; font-style: italic; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.jabout select { width: auto; max-width: 220px; font-size: 14px; padding: 2px 4px; background: transparent; border: none; border-bottom: 1px solid #a8885a; }
+.jsheet { position: relative; flex: 1; overflow-y: auto; overflow-x: hidden; margin-top: 10px; padding: 6px 54px 60px 6px; cursor: text;
+  --line: 40px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--line) - 1px), rgba(90, 110, 150, .22) calc(var(--line) - 1px), rgba(90, 110, 150, .22) var(--line));
+  background-attachment: local; background-position: 0 -2px; outline: none; }
+.jink { font-family: "Petit Formal Script", cursive; font-size: 23px; line-height: var(--line); color: #1d2b4f; white-space: pre-wrap; word-wrap: break-word; min-height: 100%; }
+.jink .word { display: inline-block; white-space: nowrap; }
+.jink .ch { display: inline-block; position: relative; top: var(--dy); transform: rotate(var(--r));
+  color: color-mix(in srgb, #0d1633 calc(100% - var(--ink)), #3b5590); text-shadow: 0 0 .6px rgba(20, 30, 70, .55); }
+.jink .ch.wet { animation: nib .26s cubic-bezier(.3, .7, .4, 1) both, dry 2.4s ease-out both; }
+@keyframes nib { from { clip-path: inset(-20% 100% -20% 0); filter: blur(.6px); } to { clip-path: inset(-20% -10% -20% 0); filter: blur(0); } }
+@keyframes dry { from { color: #26408f; text-shadow: 0 0 2px rgba(40, 70, 170, .55), 0 0 .6px rgba(20, 30, 70, .6); } }
+.jhint { position: absolute; left: 10px; top: 12px; font-family: "Petit Formal Script", cursive; font-size: 20px; color: rgba(60, 50, 40, .35); pointer-events: none; }
+.jpen { position: absolute; left: 0; top: 0; width: 38px; height: 164px; transform-origin: 19px 164px; pointer-events: none; z-index: 2;
+  transition: transform .09s linear; filter: drop-shadow(6px 10px 6px rgba(0, 0, 0, .35)); }
+.jpen.lifted { transition: transform .45s ease; }
+.jpen svg { display: block; transition: transform .45s ease; }
+.jpen.lifted svg { transform: translate(6px, -12px); }
+.jpen.scribble svg { animation: scribble .12s ease-out; }
+@keyframes scribble { 0% { transform: translate(-1px, 1px); } 50% { transform: translate(1.5px, -1px); } 100% { transform: translate(0, 0); } }
+.jfoot { display: flex; justify-content: flex-end; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(110, 70, 20, .2); }
+.jfoot .btn { font-size: 15px; padding: 6px 12px; }
+.jinput { position: fixed; left: -9999px; top: 0; width: 10px; height: 10px; opacity: 0; }
+
+/* =====================  The Reading Timeline  ===================== */
+.board { width: min(1280px, 100%); height: min(88vh, 820px); display: flex; flex-direction: column; padding: 20px 24px 14px; border-radius: 6px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(0, 0, 0, 0), rgba(50, 25, 5, .5)), repeating-radial-gradient(circle at 30% 40%, rgba(90, 55, 25, .18) 0 1px, transparent 1px 4px), #a77b4a;
+  box-shadow: 0 0 0 10px #8a6224, 0 0 0 14px #3a2410, 0 30px 80px rgba(0, 0, 0, .8); }
+.board-head { display: flex; align-items: center; gap: 20px; }
+.board-head h2 { background: #efe2c4; padding: 6px 20px; margin: 0; transform: rotate(-1deg); box-shadow: 0 4px 10px rgba(0, 0, 0, .35); font-family: "IM Fell English SC", serif; }
+.board-stats { flex: 1; display: flex; align-items: flex-end; gap: 6px; height: 46px; font-size: 12px; color: #2b1d12; }
+.board-stats span { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.board-stats i { display: block; width: 14px; background: #6b1e1a; box-shadow: 0 2px 3px rgba(0, 0, 0, .3); }
+.board-stats em { color: #3a2410; background: rgba(239, 226, 196, .7); padding: 2px 8px; }
+.board-track { position: relative; flex: 1; overflow-x: auto; overflow-y: hidden; margin-top: 16px; }
+.board-track .thread { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; }
+.board-cols { display: flex; gap: 22px; height: 100%; padding: 0 10px; width: max-content; }
+.bcol { display: flex; flex-direction: column; min-width: 150px; height: 100%; }
+.bcol header { text-align: center; margin-bottom: 14px; }
+.bcol .plate { display: inline-block; padding: 4px 14px; background: linear-gradient(#dcb866, #a87c31 55%, #73521d); color: #2a1b06; border: 1px solid #3d2a0e;
+  font-family: "IM Fell English SC", serif; font-size: 20px; box-shadow: 0 3px 6px rgba(0, 0, 0, .4); }
+.bcol header small { display: block; font-style: italic; color: #2b1d12; font-size: 13px; margin-top: 4px; }
+.bcol .cards { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, 128px); gap: 18px 12px; justify-content: center; align-content: start; padding: 10px 4px 20px; }
+.bcol.undated .cards { grid-template-columns: repeat(4, 128px); }
+.bcol.undated { background: rgba(40, 20, 5, .12); border: 1px dashed rgba(60, 30, 10, .4); padding: 8px; }
+.bcard { position: relative; width: 128px; padding: 10px 8px 8px; background: #f2e6cb; box-shadow: 0 6px 12px rgba(0, 0, 0, .4); transform: rotate(var(--tilt)); cursor: pointer; text-align: center; transition: transform .2s; z-index: 2; }
+.bcard:hover { transform: rotate(0) scale(1.06); z-index: 5; }
+.bcard.faded { opacity: .72; filter: sepia(.4); }
+.bcard .tack { position: absolute; left: 50%; top: -6px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a7a, #b0281c 60%, #5a0e08); box-shadow: 0 3px 4px rgba(0, 0, 0, .5); }
+.bcard img { width: 100%; height: 150px; object-fit: cover; display: block; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+.bcard .bt { font-family: "IM Fell English", serif; font-size: 14px; line-height: 1.15; margin-top: 6px; }
+.bcard .ba { font-style: italic; font-size: 12px; color: #6a5238; }
+.bcard .when { display: block; font-family: "Petit Formal Script", cursive; font-size: 13px; color: #1d2b4f; }
+.bcard .prog { height: 5px; background: rgba(0, 0, 0, .15); margin-top: 6px; }
+.bcard .prog i { display: block; height: 100%; background: #6b1e1a; }
+.bcard select { font-size: 12px; padding: 2px; margin-top: 6px; }
+.bcol .none { color: #3a2410; font-style: italic; text-align: center; }
+.board-hint { margin: 8px 0 0; text-align: center; font-style: italic; color: #2b1d12; font-size: 14px; }
+
+/* =====================  The Knowledge Globe  ===================== */
+#globePanel { padding: 0; background: radial-gradient(ellipse at center, #10182a 0%, #070a12 70%, #030407 100%); }
+.globe-wrap { position: absolute; inset: 0; }
+.globe-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+.globe-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.glabel { position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none; text-shadow: 0 1px 4px #000, 0 0 2px #000; }
+.glabel.idea { font-family: "IM Fell English", serif; font-size: 16px; color: #f2d48a; }
+.glabel.book { font-style: italic; font-size: 13px; color: #e8dcc0; }
+.glabel.lit { color: #fff3cf; font-size: 15px; }
+.glabel.idea.lit { font-size: 18px; color: #ffe39a; }
+.glabel.dim { opacity: .25 !important; }
+.globe-title { position: absolute; left: 28px; top: 22px; color: #e8dcc0; max-width: 360px; pointer-events: none; }
+.globe-title h2 { font-family: "Pinyon Script", cursive; font-size: 46px; color: #f2d48a; margin: 0; font-weight: 400; }
+.globe-title p { font-style: italic; margin: 2px 0 0; color: #b9ab8c; }
+.globe-foot { position: absolute; left: 28px; bottom: 22px; display: flex; gap: 10px; }
+.globe-foot .btn.ghost { color: #f2d48a; border-color: #8a6a3a; }
+.globe-side { position: absolute; right: 22px; top: 22px; bottom: 22px; width: min(380px, calc(100vw - 44px)); padding: 22px 22px 18px; overflow-y: auto; font-size: 16px; }
+.globe-side .gx { position: absolute; right: 10px; top: 6px; background: none; border: none; font-size: 26px; cursor: pointer; color: #5a4330; }
+.globe-side .kicker { font-family: "IM Fell English SC", serif; color: #8a6a3a; font-size: 14px; }
+.globe-side h3 { font-family: "IM Fell English", serif; font-weight: 400; font-size: 28px; margin: 2px 0 6px; line-height: 1.1; }
+.globe-side h4 { font-family: "IM Fell English SC", serif; font-weight: 400; margin: 16px 0 4px; font-size: 17px; border-bottom: 1px dotted #a8885a; }
+.globe-side .desc, .globe-side .by { font-style: italic; color: #5a4330; margin: 0; }
+.globe-side .glist { list-style: none; padding: 0; margin: 0; }
+.globe-side .glist li { position: relative; padding: 6px 22px 6px 0; border-bottom: 1px dotted rgba(168, 136, 90, .5); }
+.globe-side .glist a { font-family: "IM Fell English", serif; font-size: 17px; color: #6b1e1a; cursor: pointer; text-decoration: underline dotted; }
+.globe-side .glist p { margin: 2px 0 0; font-style: italic; font-size: 15px; color: #3a2a1a; }
+.globe-side .glist .x { position: absolute; right: 0; top: 6px; background: none; border: none; color: #8a6a3a; cursor: pointer; font-size: 18px; }
+.globe-side .steps { margin: 8px 0; padding-left: 20px; }
+.globe-side .steps li.idea { color: #8a6a3a; font-style: italic; }
+.globe-side .gtake { margin-top: 16px; }
+.globe-side label { display: block; margin: 10px 0; }
+
+@media (max-width: 760px) {
+  .journal { grid-template-columns: 1fr; }
+  .jleft { display: none; }
+  .globe-side { top: auto; height: 50vh; }
+}

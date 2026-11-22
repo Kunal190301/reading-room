@@ -1,0 +1,17 @@
+# Personal music (copyrighted tracks must not be committed)
+assets/music/*.mp3
+assets/music/*.ogg
+assets/music/*.wav
+
+# Exported ledgers may contain your personal notes
+reading-room-ledger-*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/settings.local.json
+.vercel
+node_modules/
+.env*

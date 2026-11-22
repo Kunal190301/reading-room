@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Petit+Formal+Script&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/room.css">
+<link rel="stylesheet" href="css/features.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="crosshair"></div>
+<div id="hoverLabel" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+
+<!-- Entry / pause menu -->
+<div id="menu" class="overlay">
+  <div class="parchment menu-card">
+    <div class="flourish">❦</div>
+    <h1>The Reading Room</h1>
+    <p class="sub">A private library, kept by candlelight</p>
+    <p id="ledgerLine" class="ledger-line"></p>
+    <button id="enterBtn" class="btn primary">Step inside</button>
+    <div class="menu-row">
+      <button id="searchBtn" class="btn">Find a book</button>
+      <button id="addBtn" class="btn">Add a book</button>
+      <button id="ledgerBtn" class="btn">The ledger</button>
+    </div>
+    <div class="menu-row small">
+      <button id="soundBtn" class="btn ghost">Sound: off</button>
+      <button id="exportBtn" class="btn ghost">Export ledger</button>
+      <label class="btn ghost">Import ledger<input id="importFile" type="file" accept="application/json" hidden></label>
+    </div>
+    <div class="keys">
+      <span><b>W A S D</b> walk</span><span><b>Mouse</b> look</span><span><b>Click</b> take a book out</span>
+      <span><b>/</b> find</span><span><b>Esc</b> this menu</span>
+    </div>
+  </div>
+</div>
+
+<!-- Search -->
+<div id="searchPanel" class="overlay hidden">
+  <div class="parchment panel">
+    <h2>Find a volume</h2>
+    <input id="searchInput" type="text" placeholder="Title, author or genre…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <button class="btn ghost close" data-close="searchPanel">Close</button>
+  </div>
+</div>
+
+<!-- Add book -->
+<div id="addPanel" class="overlay hidden">
+  <form id="addForm" class="parchment panel">
+    <h2>Enter a new volume</h2>
+    <label>Title<input name="title" required></label>
+    <label>Author<input name="author" required></label>
+    <label>Genre
+      <select name="genre" id="genreSelect"></select>
+    </label>
+    <label id="newGenreLabel" class="hidden">New genre name<input name="newGenre"></label>
+    <label>Where does it go?
+      <select name="status">
+        <option value="read">Read: on its genre shelf</option>
+        <option value="reading">Reading: on the table</option>
+        <option value="unread">Unread: in the cabinet</option>
+      </select>
+    </label>
+    <div class="menu-row">
+      <button class="btn primary" type="submit">Shelve it</button>
+      <button class="btn ghost" type="button" data-close="addPanel">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<!-- Ledger / stats -->
+<div id="ledgerPanel" class="overlay hidden">
+  <div class="parchment panel wide">
+    <h2>The Ledger</h2>
+    <div id="ledgerBody"></div>
+    <button class="btn ghost close" data-close="ledgerPanel">Close</button>
+  </div>
+</div>
+
+<!-- Book held in hand: open-book spread -->
+<div id="bookPanel" class="hidden">
+  <div class="spread">
+    <div class="page left">
+      <div class="cover-frame"><img id="bpCover" alt=""></div>
+      <h2 id="bpTitle"></h2>
+      <p id="bpAuthor" class="author"></p>
+      <p id="bpMeta" class="meta"></p>
+      <p class="hint">Drag the book to turn it in your hands.</p>
+    </div>
+    <div class="page right">
+      <div class="field">
+        <span class="lbl">Your verdict</span>
+        <div id="bpStars" class="stars"></div>
+      </div>
+      <div class="field row">
+        <label id="bpFinishedWrap"><span class="lbl">Finished in</span><input id="bpFinished" type="text" placeholder="e.g. 2024"></label>
+        <label id="bpProgressWrap"><span class="lbl">On page</span><input id="bpPage" type="number" min="0"> <span id="bpOf"></span></label>
+      </div>
+      <label class="field"><span class="lbl">Marginalia</span>
+        <textarea id="bpNotes" rows="6" placeholder="Thoughts, a favourite line, who lent it to you…"></textarea>
+      </label>
+      <div class="field">
+        <span class="lbl">Move this book to</span>
+        <div class="menu-row tight" id="bpMove"></div>
+      </div>
+      <div class="menu-row tight">
+        <button id="bpBack" class="btn primary">Put it back</button>
+        <button id="bpRemove" class="btn ghost danger">Remove from library</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="loading" class="overlay"><p>Lighting the lamps…</p></div>
+
+<script src="data/books.js"></script>
+<script src="data/ideas.js"></script>
+<script type="module" src="js/room.js"></script>
+</body>
+</html>
