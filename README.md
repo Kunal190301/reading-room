@@ -2,7 +2,7 @@
 
 A candle-lit 3D private library that runs in your browser. Walk between oak bookcases, take a book off the shelf and turn it in your hands, write in the margins, keep a journal by fountain pen, and follow the ideas that connect your books across a celestial globe.
 
-**Live demo:** https://reading-room-kunal190301.vercel.app
+**Live demo:** https://reading-room-omega-rose.vercel.app
 
 Built with plain HTML, CSS and JavaScript plus [three.js](https://threejs.org/), loaded from a CDN. There's no build step, no backend, no account and no API keys. Everything you do is saved in your own browser.
 
